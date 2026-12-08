@@ -10,50 +10,100 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;700;800&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0d0810;--ink:#fbf6ff;--mut:#b8a9c2;--yel:#ffd60a;--green:#0f2a24;--thread:#ff5a43}
+:root{color-scheme:dark;--bg:#09070b;--ink:#fbf6ff;--mut:#c9bdd1;--yel:#ffd60a;--red:#ff4b3a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100svh;background:radial-gradient(80% 60% at 50% 0%,#3a0f3f,var(--bg) 70%);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;display:flex;flex-direction:column}
-main{flex:1;width:min(1040px,100%);margin:0 auto;padding:clamp(28px,6vw,70px) max(4vw,16px)}
-h1{font:400 clamp(54px,12.5vw,150px)/.85 Anton,Impact,sans-serif;margin:0;text-transform:uppercase;color:#fff;text-shadow:0 0 30px rgba(255,214,10,.45),0 5px 0 #6b1a4f}
-h1 span{color:var(--yel)}
-.lead{color:var(--mut);font-size:clamp(17px,2vw,20px);max-width:48ch;margin:14px 0 34px}
-.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.game{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(320px,40vw,420px);padding:160px 28px 28px;border-radius:26px;color:inherit;text-decoration:none;overflow:hidden;transition:transform .2s,box-shadow .2s;box-shadow:0 30px 60px -30px #000}
-.game:hover{transform:translateY(-4px)}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.wall{position:fixed;inset:-20vh -20vw;z-index:0;display:flex;flex-direction:column;gap:14px;transform:rotate(-8deg);opacity:.7;pointer-events:none}
+.row{display:flex;gap:14px;width:max-content;animation:slide var(--d,80s) linear infinite}
+.row:nth-child(2n){animation-direction:reverse}
+.row i{display:block;width:clamp(96px,10vw,150px);aspect-ratio:2/3;border-radius:8px;background:#1b1420 center/cover no-repeat;flex:none;transition:opacity .8s;opacity:.25}
+.row i.on{opacity:1}
+@keyframes slide{to{transform:translateX(-50%)}}
+.shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(70% 60% at 50% 40%,rgba(9,7,11,.55),rgba(9,7,11,.96) 75%),linear-gradient(180deg,rgba(9,7,11,.3),rgba(9,7,11,.9))}
+
+main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:clamp(40px,9vh,90px) max(4vw,16px) 40px;min-height:100svh;display:flex;flex-direction:column}
+.hero{text-align:center;margin-bottom:clamp(28px,6vh,56px)}
+.tag{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.02em;padding:6px 14px;border-radius:99px;background:rgba(255,214,10,.14);color:var(--yel);box-shadow:inset 0 0 0 1px rgba(255,214,10,.35)}
+h1{margin:14px 0 0;font:400 clamp(58px,13vw,156px)/.86 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;background:linear-gradient(180deg,#fff 40%,#d9c9e4);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(0,0,0,.6))}
+.lead{color:var(--mut);font-size:clamp(17px,2vw,21px);max-width:40ch;margin:14px auto 0;text-wrap:balance}
+
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,26px)}
+.game{position:relative;display:flex;flex-direction:column;gap:18px;padding:22px;border-radius:26px;text-decoration:none;background:rgba(22,16,26,.72);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 30px 70px -30px #000;transition:transform .25s,box-shadow .25s}
+.game:hover{transform:translateY(-5px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 40px 80px -30px #000}
 .game:focus-visible{outline:3px solid var(--yel);outline-offset:4px}
-.g1{background:radial-gradient(100% 80% at 80% 10%,#1f5a4c,var(--green))}
-.g2{background:radial-gradient(100% 80% at 20% 10%,#5b1a52,#1c0f22)}
-.game h2{font:400 clamp(48px,7vw,80px)/.9 Anton,sans-serif;text-transform:uppercase;margin:0}
-.g1 h2 span{color:var(--thread)}
-.g2 h2 span{color:var(--yel)}
-.game p{margin:10px 0 18px;color:#e6dcec;max-width:34ch}
-.go{align-self:flex-start;font-weight:800;padding:12px 20px;border-radius:99px;background:#fff;color:#111}
-.art{position:absolute;top:0;left:0;right:0;height:150px;width:100%;pointer-events:none;opacity:.9}
-footer{font-size:13px;color:#7d6c87;text-align:center;padding:24px 16px}
-footer a{color:inherit}
-@media(max-width:680px){.games{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.stage{position:relative;height:clamp(190px,22vw,250px);display:flex;align-items:center;justify-content:center}
+.p{position:absolute;width:clamp(104px,11vw,140px);aspect-ratio:2/3;border-radius:10px;background:#2a1f30 center/cover no-repeat;box-shadow:0 20px 40px -14px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.08);transition:transform .35s}
+.c1 .p:nth-of-type(1){transform:translateX(-62%) rotate(-7deg)}
+.c1 .p:nth-of-type(2){transform:translateX(62%) rotate(6deg)}
+.c1:hover .p:nth-of-type(1){transform:translateX(-72%) rotate(-10deg)}
+.c1:hover .p:nth-of-type(2){transform:translateX(72%) rotate(9deg)}
+.thread{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible}
+.c2 .p:nth-of-type(1){transform:translateX(-56%) rotate(-4deg)}
+.c2 .p:nth-of-type(2){transform:translateX(56%) rotate(4deg)}
+.vs{position:absolute;z-index:2;width:62px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--yel);color:#17101b;font:400 26px/1 Anton,sans-serif;box-shadow:0 0 0 7px rgba(22,16,26,.9),0 10px 30px rgba(0,0,0,.6);transition:transform .3s}
+.c2:hover .vs{transform:scale(1.12) rotate(-8deg)}
+.game h2{margin:0;font:400 clamp(40px,5vw,62px)/.9 Anton,sans-serif;text-transform:uppercase}
+.c1 h2 span{color:var(--red)}
+.c2 h2 span{color:var(--yel)}
+.game p{margin:0;color:var(--mut)}
+.go{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+.go b{font-weight:800;padding:12px 22px;border-radius:99px;background:#fff;color:#111}
+.c1 .go b{background:var(--red);color:#fff}
+.c2 .go b{background:var(--yel);color:#17101b}
+.go small{color:var(--mut);font-weight:700}
+
+footer{position:relative;z-index:2;font-size:12.5px;color:#8f8199;text-align:center;padding:30px 16px 26px}
+@media(max-width:720px){.games{grid-template-columns:1fr}.stage{height:200px}.p{width:112px}}
 </style>
 </head>
 <body>
+<div class="wall" id="wall" aria-hidden="true"></div>
+<div class="shade" aria-hidden="true"></div>
 <main>
- <h1>Cinema<span>niaco</span></h1>
- <p class="lead">Due giochi per chi ha visto troppi film. Diecimila titoli, dal muto a oggi.</p>
+ <header class="hero">
+  <span class="tag">10.000 film · dal muto a oggi</span>
+  <h1>Cinemaniaco</h1>
+  <p class="lead">Due giochi per chi ha visto troppi film. Quanto ne sai davvero?</p>
+ </header>
  <div class="games">
-  <a class="game g1" href="catena/">
-   <svg class="art" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M40 70 C 140 10, 240 140, 360 60" fill="none" stroke="#ff5a43" stroke-width="3" stroke-dasharray="8 7"/><circle cx="40" cy="70" r="9" fill="#ff5a43"/><circle cx="360" cy="60" r="9" fill="#ff5a43"/></svg>
+  <a class="game c1" href="catena/">
+   <div class="stage" id="s1"><div class="p"></div><div class="p"></div>
+    <svg class="thread" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="M60 110 C 120 30, 180 190, 240 100" fill="none" stroke="#ff4b3a" stroke-width="3" stroke-dasharray="7 6" vector-effect="non-scaling-stroke"/><circle cx="60" cy="110" r="6" fill="#ff4b3a"/><circle cx="240" cy="100" r="6" fill="#ff4b3a"/></svg>
+   </div>
    <h2>CAST<span>ena</span></h2>
-   <p>Collega due film saltando tra registi, attori e compositori. Una sfida nuova ogni giorno.</p>
-   <span class="go">Gioca</span>
+   <p>Collega due film saltando tra attori, registi e compositori. Una sfida nuova ogni giorno, uguale per tutti.</p>
+   <div class="go"><b>Gioca</b><small>Sfida del giorno</small></div>
   </a>
-  <a class="game g2" href="piuomeno/">
-   <svg class="art" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="320" cy="80" r="44" fill="#ffd60a"/><text x="320" y="94" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="38" fill="#1a0f1f">VS</text></svg>
+  <a class="game c2" href="piuomeno/">
+   <div class="stage" id="s2"><div class="p"></div><div class="p"></div><div class="vs">VS</div></div>
    <h2>Più o <span>meno</span></h2>
-   <p>Due film, una domanda: chi è uscito prima, chi dura di più, chi piace di più. Quanto è lunga la tua serie?</p>
-   <span class="go">Gioca</span>
+   <p>Due film, una domanda: chi è uscito prima, chi dura di più, chi piace di più. Fin dove arriva la tua serie?</p>
+   <div class="go"><b>Gioca</b><small>Serie infinita</small></div>
   </a>
  </div>
 </main>
 <footer>Dati: IMDb (imdb.com), uso non commerciale. Poster: <a href="https://www.themoviedb.org">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
+<script src="assets/config.js"></script>
+<script src="assets/poster.js"></script>
+<script>
+{
+const wall=document.getElementById("wall");
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const paint=(el,id,size)=>ciakPoster(id,size).then(ciakLoadImage).then(u=>{if(u){el.style.backgroundImage=`url("${u}")`;el.classList.add("on")}});
+fetch("piuomeno/dati.json").then(r=>r.json()).then(raw=>{
+ const ids=shuffle(raw.slice(0,400).map(r=>r[8]));
+ const rows=7,per=10,picks=ids.slice(0,rows*per);
+ wall.innerHTML=Array.from({length:rows},(_,r)=>{const set=picks.slice(r*per,(r+1)*per);return`<div class="row" style="--d:${70+r*14}s">${[...set,...set].map(id=>`<i data-id="${id}"></i>`).join("")}</div>`}).join("");
+ const seen=new Map();wall.querySelectorAll("i").forEach(el=>{const id=el.dataset.id;if(!seen.has(id))seen.set(id,[]);seen.get(id).push(el)});
+ seen.forEach((els,id)=>ciakPoster(id,"w185").then(ciakLoadImage).then(u=>{if(u)els.forEach(el=>{el.style.backgroundImage=`url("${u}")`;el.classList.add("on")})}));
+ const rest=ids.slice(rows*per);
+ document.querySelectorAll("#s1 .p").forEach((el,i)=>paint(el,rest[i],"w342"));
+ document.querySelectorAll("#s2 .p").forEach((el,i)=>paint(el,rest[i+2],"w342"));
+}).catch(()=>{});
+}
+</script>
 </body>
 </html>
