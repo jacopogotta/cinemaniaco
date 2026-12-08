@@ -173,7 +173,7 @@ let F,S={mode:store.get("mode","mista"),best:store.get("best",{}),streak:0,busy:
 function scene(f){const g=G[f.g]||G.Drama,w=esc(f.t.toUpperCase());const line=`<div class="tl">${w} · ${w} · ${w} · </div>`;
  return`<div class="bg" style="background:radial-gradient(70% 60% at 50% 45%,${g[1]}66,transparent 70%),${g[2]}"><div class="typo">${line.repeat(9)}</div><div class="grain"></div></div>`}
 function side(f,cat,kind){const c=CATS[cat],g=G[f.g]||G.Drama,n=f.t.length,k=n>42?.55:n>28?.68:n>16?.84:1;
- let body=`<span class="genre">${g[0]} · ${f.y}</span><div class="title" style="--k:${k}">${esc(f.t)}</div>${f.o?`<div class="orig">${esc(f.o)}</div>`:""}${f.dir?`<div class="dir">di ${esc(f.dir)}</div>`:""}`;
+ let body=`<span class="genre">${g[0]}${cat==="anno"?"":" · "+f.y}</span><div class="title" style="--k:${k}">${esc(f.t)}</div>${f.o?`<div class="orig">${esc(f.o)}</div>`:""}${f.dir?`<div class="dir">di ${esc(f.dir)}</div>`:""}`;
  if(kind==="known")body+=`<div class="lab">${c.lab}</div><div class="val">${c.fmt(c.get(f))}</div>`;
  else if(kind==="ask"){const bh=`<button class="btn y" data-g="hi">${c.hi}</button>`,bl=`<button class="btn" data-g="lo">${c.lo}</button>`;body+=`<div class="q">${c.q}…</div><div class="btns" id="btns">${c.order==="lo"?bl+bh:bh+bl}</div><div class="val" id="reveal" hidden></div>`}
  return`<div class="side" data-imdb="${f.im}">${scene(f)}<div class="pimg"></div><div>${body}</div></div>`}
