@@ -27,35 +27,51 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 </head>
 <body>
 <style>
-.intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:radial-gradient(80% 60% at 50% 30%,#3a0f3f,#0d0810 70%);overflow-y:auto}
-.sign{position:relative;max-width:760px;width:100%;text-align:center;padding:clamp(26px,5vw,46px) clamp(18px,4vw,40px);border-radius:28px;background:linear-gradient(#1c0f22,#120a17);box-shadow:0 30px 80px -30px #000,inset 0 0 0 2px #3a2444}
-.bulbs{position:absolute;inset:0;pointer-events:none}
-.bulbs i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--yel);box-shadow:0 0 8px 2px rgba(255,214,10,.7);animation:blink 1.1s steps(1) infinite}
-.bulbs i:nth-child(2n){animation-delay:.55s}
-@keyframes blink{50%{opacity:.25;box-shadow:none}}
-.sign h1{margin:0;font:400 clamp(58px,13vw,128px)/.86 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 0 24px rgba(255,214,10,.55),0 4px 0 #6b1a4f}
+.intro{position:fixed;inset:0;z-index:20;overflow-y:auto;background:#09070b}
+.iwall{position:fixed;inset:-20vh -20vw;display:flex;flex-direction:column;gap:14px;transform:rotate(-8deg);opacity:.7;pointer-events:none}
+.irow{display:flex;gap:14px;width:max-content;animation:islide var(--d,80s) linear infinite}
+.irow:nth-child(2n){animation-direction:reverse}
+.irow i{display:block;width:clamp(96px,10vw,150px);aspect-ratio:2/3;border-radius:8px;background:#1b1420 center/cover no-repeat;flex:none;opacity:.25;transition:opacity .8s}
+.irow i.on{opacity:1}
+@keyframes islide{to{transform:translateX(-50%)}}
+.ishade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(70% 60% at 50% 45%,rgba(9,7,11,.6),rgba(9,7,11,.96) 75%)}
+.icontent{position:relative;min-height:100%;display:grid;place-items:center;padding:28px 16px}
+.sign{width:min(720px,100%);text-align:center}
+.iback{display:inline-block;margin-bottom:18px;font-weight:800;font-size:14px;color:var(--mut);text-decoration:none;padding:8px 14px;border-radius:99px;background:rgba(22,16,26,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.sign h1{margin:0;font:400 clamp(48px,11vw,128px)/.88 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff;filter:drop-shadow(0 6px 30px rgba(0,0,0,.6))}
 .sign h1 em{font-style:normal;color:var(--yel)}
-.sign p{color:var(--mut);margin:14px auto 22px;max-width:44ch}
-.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;text-align:left}
-.cat{position:relative;padding:14px 16px;border-radius:16px;background:#22142a;box-shadow:inset 0 0 0 1.5px #3d2747;min-height:84px;transition:transform .15s,box-shadow .15s}
-.cat b{display:block;font:400 24px/1 Anton,sans-serif;text-transform:uppercase}
-.cat span{font-size:13px;color:var(--mut)}
-.cat:hover{transform:translateY(-2px)}
-.cat.on{box-shadow:inset 0 0 0 2.5px var(--yel);background:#2d1a33}
-.play{margin-top:20px;width:100%;padding:18px;border-radius:18px;background:var(--yel);color:#1a0f1f;font:400 32px/1 Anton,sans-serif;text-transform:uppercase;box-shadow:0 10px 30px -8px rgba(255,214,10,.6)}
-.rec{margin-top:12px;font-size:14px;color:var(--mut)}
-.small{font-size:12px;color:#7d6c87;margin-top:16px}
-@media(max-width:560px){.cat:first-child{grid-column:1/-1}}
+.sign>p{color:var(--mut);font-size:clamp(16px,2vw,19px);margin:12px auto 26px;max-width:44ch;text-wrap:balance}
+.box{background:rgba(22,16,26,.72);backdrop-filter:blur(16px);border-radius:26px;padding:clamp(16px,3vw,26px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 30px 70px -30px #000}
+.box h2{margin:0 0 12px;font-size:13px;font-weight:800;color:#8f8199;text-align:left}
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cat{text-align:left;padding:12px 12px 13px;border-radius:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);min-height:78px;transition:background .15s}
+.cat:hover{background:rgba(255,255,255,.1)}
+.cat b{display:block;font-weight:800;font-size:15px}
+.cat span{display:block;font-size:12.5px;color:var(--mut);line-height:1.3;margin-top:3px}
+.cat.on{background:var(--yel);box-shadow:none;color:#17101b}.cat.on span{color:#3a2c12}
+.play{margin-top:16px;width:100%;padding:17px;border-radius:99px;background:var(--yel);color:#17101b;font:400 28px/1 Anton,sans-serif;text-transform:uppercase;box-shadow:0 14px 36px -10px rgba(255,214,10,.55);transition:transform .15s}
+.play:hover{transform:translateY(-2px)}
+.rec{margin-top:12px;font-size:14px;color:var(--mut);font-weight:700}
+.small{font-size:12px;color:#8f8199;margin-top:22px;line-height:1.5}
+.small a{color:inherit}
+@media(max-width:700px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat:first-child{grid-column:1/-1}}
 </style>
 <section class="intro" id="intro">
- <div class="sign">
-  <div class="bulbs" aria-hidden="true"></div>
-  <h1>Più o<br><em>meno</em></h1>
-  <p>Due film, una domanda. Indovina e vai avanti: più è lunga la serie, più i confronti si fanno stretti.</p>
-  <div class="cats" id="cats"></div>
-  <button class="play" id="play" disabled>Carico i film…</button>
-  <div class="rec" id="rec"></div>
-  <div class="small">3.000 film più votati su IMDb, dati di dicembre 2026. Information courtesy of IMDb (imdb.com), uso non commerciale. Poster da <a href="https://www.themoviedb.org" style="color:inherit">TMDB</a>: this product uses the TMDB API but is not endorsed or certified by TMDB. <a href="../" style="color:inherit">Tutti i giochi di Cinemaniaco</a></div>
+ <div class="iwall" id="iwall" aria-hidden="true"></div>
+ <div class="ishade" aria-hidden="true"></div>
+ <div class="icontent">
+  <div class="sign">
+   <a class="iback" href="../">← Cinemaniaco</a>
+   <h1>Più o <em>meno</em></h1>
+   <p>Due film, una domanda. Indovina e vai avanti: più è lunga la serie, più i confronti si fanno stretti.</p>
+   <div class="box">
+    <h2>Scegli la sfida</h2>
+    <div class="cats" id="cats"></div>
+    <button class="play" id="play" disabled>Carico i film…</button>
+    <div class="rec" id="rec"></div>
+   </div>
+   <div class="small">3.000 film più votati su IMDb, dati di dicembre 2026. Information courtesy of IMDb (imdb.com), uso non commerciale. Poster da <a href="https://www.themoviedb.org">TMDB</a>: this product uses the TMDB API but is not endorsed or certified by TMDB.</div>
+  </div>
  </div>
 </section>
 
@@ -198,10 +214,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  const a=b.dataset.a;if(a==="copy")copy(b);else if(a==="again")start();else if(a==="menu")menu()});
 $("play").onclick=()=>{if(F)start()};$("exit").onclick=menu;
 document.addEventListener("keydown",e=>{if($("intro").hidden===false){if(e.key==="Enter"&&F)start();return}const bs=document.querySelectorAll("#btns [data-g]");if(!bs.length||S.busy)return;if(e.key==="ArrowLeft"||e.key==="ArrowUp")bs[0].click();if(e.key==="ArrowRight"||e.key==="ArrowDown")bs[1].click()});
-function bulbs(){const el=document.querySelector(".bulbs"),W=el.clientWidth,H=el.clientHeight,m=14,step=28;const pts=[];const w=W-2*m,h=H-2*m;const nx=Math.max(2,Math.round(w/step)),ny=Math.max(2,Math.round(h/step));for(let i=0;i<nx;i++)pts.push([m+i*w/nx,m]);for(let i=0;i<ny;i++)pts.push([W-m,m+i*h/ny]);for(let i=0;i<nx;i++)pts.push([W-m-i*w/nx,H-m]);for(let i=0;i<ny;i++)pts.push([m,H-m-i*h/ny]);el.innerHTML=pts.map(([x,y])=>`<i style="left:${x}px;top:${y}px"></i>`).join("")}
-const bro=new ResizeObserver(bulbs);bro.observe(document.querySelector(".sign"));
+function wall(){const ids=F.slice(0,400).map(f=>f.im);for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}const rows=7,per=10;const el=$("iwall");el.innerHTML=Array.from({length:rows},(_,r)=>{const set=ids.slice(r*per,(r+1)*per);return`<div class="irow" style="--d:${70+r*14}s">${[...set,...set].map(id=>`<i data-id="${id}"></i>`).join("")}</div>`}).join("");const m=new Map();el.querySelectorAll("i").forEach(i=>{if(!m.has(i.dataset.id))m.set(i.dataset.id,[]);m.get(i.dataset.id).push(i)});m.forEach((els,id)=>ciakPoster(id,"w185").then(ciakLoadImage).then(u=>{if(u)els.forEach(i=>{i.style.backgroundImage=`url("${u}")`;i.classList.add("on")})}))}
 drawCats();
-fetch("dati.json").then(r=>r.json()).then(raw=>{F=raw.map((r,id)=>({id,t:r[0],o:r[1],y:r[2],d:r[3],r:r[4],v:r[5],g:r[6],dir:r[7],im:r[8]}));$("play").disabled=false;$("play").textContent="Gioca"}).catch(()=>{$("play").textContent="Errore di caricamento, ricarica la pagina"});
+fetch("dati.json").then(r=>r.json()).then(raw=>{F=raw.map((r,id)=>({id,t:r[0],o:r[1],y:r[2],d:r[3],r:r[4],v:r[5],g:r[6],dir:r[7],im:r[8]}));$("play").disabled=false;$("play").textContent="Gioca";wall()}).catch(()=>{$("play").textContent="Errore di caricamento, ricarica la pagina"});
 }
 </script>
 </body>
