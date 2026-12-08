@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vero o inventato? – Cinemaniaco</title>
+<meta name="description" content="Un titolo di film: esiste davvero o è inventato? Dieci titoli, una sfida nuova ogni giorno.">
+<meta property="og:title" content="Vero o inventato? – Cinemaniaco">
+<meta property="og:description" content="Il silenzio dei pinguini: film vero o inventato? Mettiti alla prova.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#09070b;--ink:#fbf6ff;--mut:#c9bdd1;--dim:#8f8199;--ok:#22d07a;--bad:#ff4b3a;--yel:#ffd60a;--glass:rgba(22,16,26,.74);--edge:rgba(255,255,255,.09)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wall{position:fixed;inset:-20vh -20vw;z-index:0;display:flex;flex-direction:column;gap:14px;transform:rotate(-8deg);opacity:.6;pointer-events:none}
+.row{display:flex;gap:14px;width:max-content;animation:slide var(--d,80s) linear infinite}
+.row:nth-child(2n){animation-direction:reverse}
+.row i{display:block;width:clamp(96px,10vw,150px);aspect-ratio:2/3;border-radius:8px;background:#1b1420 center/cover no-repeat;flex:none;opacity:.25;transition:opacity .8s}
+.row i.on{opacity:1}
+@keyframes slide{to{transform:translateX(-50%)}}
+.shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(70% 60% at 50% 45%,rgba(9,7,11,.7),rgba(9,7,11,.97) 75%)}
+main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:24px 16px 40px}
+.col{width:min(620px,100%);text-align:center}
+.back{display:inline-block;margin-bottom:16px;font-weight:800;font-size:14px;color:var(--mut);text-decoration:none;padding:8px 14px;border-radius:99px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge)}
+h1{margin:0;font:400 clamp(44px,10vw,96px)/.9 Anton,Impact,sans-serif;text-transform:uppercase}
+h1 .v{color:var(--ok)}h1 .i{color:var(--bad)}
+.lead{color:var(--mut);font-size:clamp(16px,2vw,19px);margin:12px auto 24px;max-width:42ch;text-wrap:balance}
+.box{background:var(--glass);backdrop-filter:blur(16px);border-radius:26px;padding:clamp(18px,3vw,28px);box-shadow:inset 0 0 0 1px var(--edge),0 30px 70px -30px #000}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{padding:16px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--edge);text-align:left}
+.mode b{display:block;font-size:17px}
+.mode span{font-size:13px;color:var(--mut)}
+.mode.main{background:var(--yel);color:#17101b;box-shadow:none}.mode.main span{color:#3a2c12}
+.small{font-size:12px;color:var(--dim);margin-top:20px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wall" id="wall" aria-hidden="true"></div>
+<div class="shade" aria-hidden="true"></div>
+<main>
+ <div class="col" id="intro">
+  <a class="back" href="../">← Cinemaniaco</a>
+  <h1><span class="v">Vero</span> o<br><span class="i">inventato?</span></h1>
+  <p class="lead">Ti mostro un titolo di film. Esiste davvero o me lo sono inventato? Dieci titoli, una risposta a tocco.</p>
+  <div class="box">
+   <div class="modes">
+    <button class="mode main" data-start="daily"><b>Sfida del giorno</b><span id="dlab">Uguale per tutti</span></button>
+    <button class="mode" data-start="free"><b>Partita libera</b><span>Dieci titoli a caso</span></button>
+   </div>
+  </div>
+  <p class="small">I film veri sono 700 tra i più votati su IMDb, con il titolo italiano. Quelli inventati sono stati controllati uno per uno: nessuno esiste nel database IMDb. Information courtesy of IMDb (imdb.com), uso non commerciale. Poster da <a href="https://www.themoviedb.org">TMDB</a>: this product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+ </div>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.pill{font-weight:800;font-size:14px;color:var(--mut);padding:8px 14px;border-radius:99px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge)}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:16px}
+.dots i{width:22px;height:6px;border-radius:99px;background:rgba(255,255,255,.14)}
+.dots i.ok{background:var(--ok)}.dots i.bad{background:var(--bad)}.dots i.now{background:#fff}
+.card{position:relative;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:clamp(24px,5vw,44px) clamp(18px,4vw,36px);overflow:hidden}
+.ask{font-size:13px;font-weight:800;color:var(--dim)}
+.title{font:400 clamp(34px,7vw,64px)/1.02 Anton,Impact,sans-serif;text-transform:uppercase;text-wrap:balance;margin:0}
+.title.pop{animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.big{padding:20px 12px;border-radius:20px;font:400 clamp(26px,5vw,34px)/1 Anton,sans-serif;text-transform:uppercase;transition:transform .12s}
+.big:hover{transform:translateY(-2px)}
+.big.v{background:var(--ok);color:#06210f}
+.big.i{background:var(--bad);color:#fff}
+.reveal{display:flex;gap:18px;align-items:center;text-align:left;width:100%;animation:pop .35s ease}
+.poster{width:110px;flex:none;aspect-ratio:2/3;border-radius:10px;background:#2a1f30 center/cover no-repeat;box-shadow:0 16px 34px -14px rgba(0,0,0,.8)}
+.verdict{font:400 30px/1 Anton,sans-serif;text-transform:uppercase}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+.rtext b{display:block;font-size:18px;margin-top:6px}
+.rtext span{color:var(--mut);font-size:15px}
+.stamp{position:absolute;top:22px;right:-36px;transform:rotate(18deg);padding:6px 46px;font:400 20px/1 Anton,sans-serif;letter-spacing:.06em;background:var(--bad);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.stamp.real{background:var(--ok);color:#06210f}
+.next{margin-top:16px;width:100%;padding:16px;border-radius:99px;background:#fff;color:#111;font-weight:800;font-size:17px}
+.score{font:400 clamp(80px,18vw,130px)/.9 Anton,sans-serif;color:var(--yel)}
+.score small{font-size:.4em;color:var(--mut)}
+.end h2{font:400 clamp(30px,6vw,46px)/1 Anton,sans-serif;text-transform:uppercase;margin:6px 0 0}
+.share{white-space:pre-wrap;text-align:left;margin:18px auto;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px var(--edge);font-size:15px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{padding:15px;border-radius:99px;font-weight:800;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--edge)}
+.btn.y{grid-column:1/-1;background:var(--yel);color:#17101b;box-shadow:none}
+@media(max-width:520px){.reveal{flex-direction:column;text-align:center}.poster{width:120px}.modes{grid-template-columns:1fr}}
+</style>
+ <div class="col" id="play" hidden>
+  <div class="top"><a class="pill" href="../">← Cinemaniaco</a><span class="pill" id="mlab"></span></div>
+  <div class="dots" id="dots"></div>
+  <div class="box card" id="card"></div>
+ </div>
+</main>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/poster.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const shuffle=(a,r=Math.random)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem("vero:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("vero:"+k,JSON.stringify(v))}catch(e){}}};
+const now=new Date();const dayNum=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(2026,11,9))/864e5)+1;
+const URL_GIOCO=location.origin+location.pathname;
+const N=10;
+let D,S;
+$("dlab").textContent=`#${dayNum} · uguale per tutti`;
+
+function wall(){const ids=shuffle(D.veri.slice(0,400).map(r=>r[3]));const rows=7,per=10;$("wall").innerHTML=Array.from({length:rows},(_,r)=>{const s=ids.slice(r*per,(r+1)*per);return`<div class="row" style="--d:${70+r*14}s">${[...s,...s].map(id=>`<i data-id="${id}"></i>`).join("")}</div>`}).join("");const m=new Map();$("wall").querySelectorAll("i").forEach(i=>{if(!m.has(i.dataset.id))m.set(i.dataset.id,[]);m.get(i.dataset.id).push(i)});m.forEach((els,id)=>ciakPoster(id,"w185").then(ciakLoadImage).then(u=>{if(u)els.forEach(i=>{i.style.backgroundImage=`url("${u}")`;i.classList.add("on")})}))}
+
+function pick(daily){
+ const r=daily?rng(dayNum*104729+7):Math.random;
+ const nf=4+Math.floor(r()*3);
+ let fakes=D.finti.map((f,i)=>i);
+ if(!daily){const seen=new Set(store.get("seen",[]));const fresh=fakes.filter(i=>!seen.has(i));fakes=fresh.length>=nf?fresh:fakes}
+ fakes=shuffle(fakes,r).slice(0,nf).map(i=>({fake:true,i,t:D.finti[i][0],insp:D.finti[i][1],im:D.finti[i][2]}));
+ const reals=shuffle(D.veri.map((_,i)=>i),r).slice(0,N-nf).map(i=>{const v=D.veri[i];return{fake:false,t:v[0],y:v[1],dir:v[2],im:v[3]}});
+ return shuffle([...fakes,...reals],r);
+}
+function start(daily){S={daily,items:pick(daily),k:0,res:[],answered:false};$("intro").hidden=true;$("play").hidden=false;$("mlab").textContent=daily?`Sfida del giorno #${dayNum}`:"Partita libera";S.items.forEach(it=>{if(it.im)ciakPoster(it.im,"w342")});draw()}
+function dots(){$("dots").innerHTML=S.items.map((_,i)=>`<i class="${i<S.res.length?(S.res[i]?"ok":"bad"):i===S.k?"now":""}"></i>`).join("")}
+function draw(){dots();const it=S.items[S.k];
+ $("card").innerHTML=`<div class="ask">Titolo ${S.k+1} di ${N}</div><h2 class="title pop">${esc(it.t)}</h2><div class="ask">Esiste davvero?</div><div class="choice" style="width:100%"><button class="big v" data-g="v">Vero</button><button class="big i" data-g="i">Inventato</button></div>`}
+function answer(g){if(S.answered)return;S.answered=true;const it=S.items[S.k];const right=(g==="i")===it.fake;S.res.push(right);dots();
+ if(it.fake&&!S.daily){const seen=store.get("seen",[]);seen.push(it.i);store.set("seen",seen.slice(-120))}
+ const verdict=`<div class="verdict ${right?"ok":"bad"}">${right?"Giusto!":"Sbagliato!"}</div>`;
+ let body;
+ if(it.fake)body=`<div class="reveal">${it.im?`<div class="poster" id="rp"></div>`:""}<div class="rtext">${verdict}<b>Questo film non esiste.</b><span>${it.insp?`L'ho inventato giocando con <i>${esc(it.insp)}</i>.`:"Me lo sono inventato di sana pianta."}</span></div></div>`;
+ else body=`<div class="reveal"><div class="poster" id="rp"></div><div class="rtext">${verdict}<b>Esiste davvero!</b><span>${it.y}${it.dir?` · di ${esc(it.dir)}`:""}</span></div></div>`;
+ $("card").innerHTML=`<div class="stamp ${it.fake?"":"real"}">${it.fake?"Inventato":"Vero"}</div><h2 class="title">${esc(it.t)}</h2>${body}<button class="next" data-a="next">${S.k+1<N?"Avanti":"Vedi il risultato"}</button>`;
+ if(it.im)ciakPoster(it.im,"w342").then(ciakLoadImage).then(u=>{const p=$("rp");if(u&&p)p.style.backgroundImage=`url("${u}")`});
+}
+function next(){S.k++;S.answered=false;if(S.k<N)draw();else end()}
+function shareText(){const sc=S.res.filter(Boolean).length;return`🎬 Vero o inventato?${S.daily?" #"+dayNum:""}\n${sc}/${N} ${S.res.map(x=>x?"🟩":"🟥").join("")}\nGioca: ${URL_GIOCO}`}
+function end(){dots();const sc=S.res.filter(Boolean).length;if(S.daily)store.set("d"+dayNum,sc);
+ const t=sc===10?"Cinemaniaco certificato":sc>=8?"Occhio da critico":sc>=6?"Niente male":sc>=4?"Ti ho fregato un po'":"Ti ho fregato alla grande";
+ $("card").innerHTML=`<div class="end"><div class="score">${sc}<small>/${N}</small></div><h2>${t}</h2><div class="share">${esc(shareText())}</div><div class="acts"><button class="btn y" data-a="copy">Copia e sfida gli amici</button><button class="btn" data-a="free">Partita libera</button><button class="btn" data-a="menu">Menu</button></div></div>`}
+function copy(btn){const txt=shareText(),o=btn.textContent;const ok=()=>{btn.textContent="Copiato!";setTimeout(()=>btn.textContent=o,1600)};const fb=()=>{const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){}ta.remove()};try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}}
+
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!D)return;
+ if(b.dataset.start){start(b.dataset.start==="daily");return}
+ if(b.dataset.g){answer(b.dataset.g);return}
+ const a=b.dataset.a;if(a==="next")next();else if(a==="copy")copy(b);else if(a==="free")start(false);else if(a==="menu"){$("play").hidden=true;$("intro").hidden=false}});
+document.addEventListener("keydown",e=>{if(!S||$("play").hidden)return;if(!S.answered){if(e.key==="ArrowLeft"||e.key.toLowerCase()==="v")answer("v");if(e.key==="ArrowRight"||e.key.toLowerCase()==="i")answer("i")}else if((e.key==="Enter"||e.key===" ")&&S.k<N&&S.res.length===S.k+1){e.preventDefault();next()}});
+fetch("dati.json").then(r=>r.json()).then(d=>{D=d;wall()});
+}
+</script>
+</body>
+</html>
