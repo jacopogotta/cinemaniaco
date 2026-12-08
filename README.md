@@ -1,15 +1,15 @@
-# Ciak! – giochi per cinefili
+# Cinemaniaco – giochi per cinefili
 
 Due giochi web per cinefili, in italiano.
 
-- **Catena**: collega due film saltando tra registi, attori, compositori e direttori della fotografia in comune. Sfida del giorno uguale per tutti e partita libera.
+- **CASTena**: collega due film saltando tra registi, attori, compositori e direttori della fotografia in comune. Sfida del giorno uguale per tutti e partita libera.
 - **Più o meno**: due film a confronto per anno, durata, voto IMDb e popolarità. Vince la serie più lunga.
 
 ## Struttura
 
 ```
 index.html            pagina iniziale
-catena/               gioco Catena e il suo archivio (10.000 film)
+catena/               gioco CASTena e il suo archivio (10.000 film)
 piuomeno/             gioco Più o meno e il suo archivio (3.000 film)
 assets/config.js      chiave API di TMDB per i poster
 assets/poster.js      caricamento dei poster da TMDB con cache
