@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Più o meno – il duello tra film</title>
+<title>Più o meno – Cinemaniaco</title>
 <meta name="description" content="Due film, una domanda: quale è uscito prima, dura di più, piace di più? Il gioco per cinefili a serie.">
 <meta property="og:title" content="Più o meno – il duello tra film">
 <meta property="og:description" content="Due film, una domanda. Quanto è lunga la tua serie?">
@@ -55,7 +55,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
   <div class="cats" id="cats"></div>
   <button class="play" id="play" disabled>Carico i film…</button>
   <div class="rec" id="rec"></div>
-  <div class="small">3.000 film più votati su IMDb, dati di dicembre 2026. Information courtesy of IMDb (imdb.com), uso non commerciale. Poster da <a href="https://www.themoviedb.org" style="color:inherit">TMDB</a>: this product uses the TMDB API but is not endorsed or certified by TMDB. <a href="../" style="color:inherit">Tutti i giochi</a></div>
+  <div class="small">3.000 film più votati su IMDb, dati di dicembre 2026. Information courtesy of IMDb (imdb.com), uso non commerciale. Poster da <a href="https://www.themoviedb.org" style="color:inherit">TMDB</a>: this product uses the TMDB API but is not endorsed or certified by TMDB. <a href="../" style="color:inherit">Tutti i giochi di Cinemaniaco</a></div>
  </div>
 </section>
 
@@ -181,7 +181,7 @@ function answer(g){if(S.busy)return;S.busy=true;const c=CATS[S.cat],va=c.get(S.a
     if(reduce){done();return}tr.classList.add("slide");tr.addEventListener("transitionend",done,{once:true})},650)}
   else{document.body.classList.add("shake");setTimeout(()=>{document.body.classList.remove("shake");over()},700)}},reduce?50:750)}
 
-function shareText(){const m=S.mode==="mista"?"":` · ${CATS[S.mode].nome}`;return`🎬 PIÙ O MENO${m}\nSerie di ${S.streak} ${S.streak>=10?"🔥":S.streak>=5?"🎞️":"🍿"}\n${"🟩".repeat(Math.min(S.streak,12))}${S.streak>12?"+":""}🟥\nGioca: ${URL_GIOCO}`}
+function shareText(){const m=S.mode==="mista"?"":` · ${CATS[S.mode].nome}`;return`🎬 PIÙ O MENO · Cinemaniaco${m}\nSerie di ${S.streak} ${S.streak>=10?"🔥":S.streak>=5?"🎞️":"🍿"}\n${"🟩".repeat(Math.min(S.streak,12))}${S.streak>12?"+":""}🟥\nGioca: ${URL_GIOCO}`}
 function over(){const s=S.streak,best=S.best[S.mode]||0,rec=S.newRec&&s===best&&s>0;S.newRec=false;
  const t=s>=20?"Leggenda della cineteca":s>=12?"Cinefilo vero":s>=6?"Bella serie":s>=2?"Si rigira":"Ciak, buona la prossima";
  $("sheet").innerHTML=`${rec?`<span class="newrec">Nuovo record</span>`:""}<div class="big">${s}</div><h2>${t}</h2><p>Record in questa categoria: ${best}</p><div class="share">${esc(shareText())}</div><div class="row"><button class="btn y" data-a="copy">Copia e sfida gli amici</button></div><div class="row" style="margin-top:10px"><button class="btn" data-a="again">Rigioca</button><button class="btn" data-a="menu">Cambia categoria</button></div>`;
