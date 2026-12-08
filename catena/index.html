@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catena – il gioco dei collegamenti tra film</title>
+<title>CASTena – collega i film attraverso il cast</title>
 <meta name="description" content="Collega due film saltando tra registi, attori e compositori in comune. Una sfida nuova ogni giorno.">
-<meta property="og:title" content="Catena – il gioco dei collegamenti tra film">
+<meta property="og:title" content="CASTena – collega i film attraverso il cast">
 <meta property="og:description" content="Riesci a collegare due film nel minor numero di passi?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap">
@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--thread);outline
 <header class="top">
  <div class="wrap">
   <div class="head">
-   <div><h1>Catena<span>.</span></h1><p>Collega due film saltando tra registi, attori, compositori e direttori della fotografia. Meno passi fai, più sei cinefilo.</p></div>
+   <div><h1>CAST<span>ena</span></h1><p>Collega due film saltando tra registi, attori, compositori e direttori della fotografia. Meno passi fai, più sei cinefilo.</p></div>
    <div class="modes" id="modes"></div>
   </div>
   <div class="board" id="board"><p style="grid-column:1/-1;color:#c5d6d0" id="load">Carico l'archivio dei film…</p></div>
@@ -114,7 +114,7 @@ main{padding:22px 0 60px}
 </style>
 <main class="wrap">
  <div id="game"></div>
- <p class="foot">Archivio di 10.000 film tratto dai dati IMDb di dicembre 2026: per ogni film registi, attori principali, compositori e direttori della fotografia. Information courtesy of IMDb (imdb.com), uso non commerciale. Poster da <a href="https://www.themoviedb.org" style="color:inherit">TMDB</a>: this product uses the TMDB API but is not endorsed or certified by TMDB. <a href="../" style="color:inherit">Tutti i giochi</a></p>
+ <p class="foot">Archivio di 10.000 film tratto dai dati IMDb di dicembre 2026: per ogni film registi, attori principali, compositori e direttori della fotografia. Information courtesy of IMDb (imdb.com), uso non commerciale. Poster da <a href="https://www.themoviedb.org" style="color:inherit">TMDB</a>: this product uses the TMDB API but is not endorsed or certified by TMDB. <a href="../" style="color:inherit">Tutti i giochi di Cinemaniaco</a></p>
 </main>
 
 <script src="../assets/config.js"></script>
@@ -172,7 +172,7 @@ function draw(){
  const flt=$("flt");if(flt){flt.oninput=e=>{S.filter=e.target.value;const pos=e.target.selectionStart;draw();const n=$("flt");n.focus();n.setSelectionRange(pos,pos)}}
 }
 function shareText(){const sq="🟩".repeat(Math.min(S.moves,S.opt))+"🟨".repeat(Math.max(0,S.moves-S.opt));
- return`🎞️ Catena ${S.daily?"#"+dayNum:"libera"}\n${F[S.s].t} → ${F[S.t].t}\n${S.gave?"Mi sono arreso 🏳️":`${S.moves} passi (minimo ${S.opt})${S.hints?` · ${S.hints} 💡`:""}\n${sq}`}\nGioca: ${location.origin+location.pathname}`}
+ return`🎞️ CASTena ${S.daily?"#"+dayNum:"libera"}\n${F[S.s].t} → ${F[S.t].t}\n${S.gave?"Mi sono arreso 🏳️":`${S.moves} passi (minimo ${S.opt})${S.hints?` · ${S.hints} 💡`:""}\n${sq}`}\nGioca: ${location.origin+location.pathname}`}
 function bestPath(){const b=bfs(S.s);const out=[];let x=S.t;while(x!==S.s){out.unshift({f:x,via:b.pv[x]});x=b.pf[x]}return`<div class="path"><span>${esc(F[S.s].t)}</span>${out.map(o=>`<em>— ${esc(P[o.via])} →</em><span>${esc(F[o.f].t)}</span>`).join("")}</div>`}
 function ending(){const perfect=!S.gave&&S.moves===S.opt&&!S.hints;
  const title=S.gave?"Titoli di coda":perfect?"Montaggio perfetto":"Arrivato!";
