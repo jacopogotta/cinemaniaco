@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catena – il gioco dei collegamenti tra film</title>
+<meta name="description" content="Collega due film saltando tra registi, attori e compositori in comune. Una sfida nuova ogni giorno.">
+<meta property="og:title" content="Catena – il gioco dei collegamenti tra film">
+<meta property="og:description" content="Riesci a collegare due film nel minor numero di passi?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap">
+<style>
+/* VOICE: complice, da cineclub, frasi corte
+   IDEA: la moviola del montatore, spezzoni di pellicola uniti da un filo rosso
+   PICTURE: due locandine tipografiche unite dal filo, il percorso come striscia di fotogrammi
+   COLOUR and TYPE: verde moviola dominante, carta chiara, rosso corallo per il filo; Anton + Manrope
+   LAYOUT: fascia verde con titolo e tabellone, poi colonna di gioco fino a 1040px */
+:root{color-scheme:light dark;--bg:light-dark(#eef1ec,#0a1513);--panel:light-dark(#ffffff,#13221f);--ink:light-dark(#10201c,#eef4f1);--mut:light-dark(#5d6f69,#93a9a2);--line:light-dark(#d6ddd8,#24372f);--green:#0f2a24;--green2:#173d34;--thread:#ff5a43;--gold:#ffd166}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--thread);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px)}
+.poster{position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;color:#fff;background:linear-gradient(170deg,var(--c1),var(--c2));box-shadow:0 14px 30px -16px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.12);display:flex;flex-direction:column;justify-content:flex-end;padding:10%}
+.poster::before{content:"";position:absolute;width:90%;aspect-ratio:1;border-radius:50%;left:var(--px);top:var(--py);background:radial-gradient(circle,rgba(255,255,255,.38),rgba(255,255,255,0) 68%);mix-blend-mode:soft-light}
+.poster::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 2px,transparent 2px 4px)}
+.poster .pt{position:relative;z-index:1;font:400 max(11px,calc(var(--fs,26px) * var(--k,1)))/1 Anton,Impact,sans-serif;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.45);overflow-wrap:anywhere}
+.poster .pm{position:relative;z-index:1;font-size:12px;font-weight:800;letter-spacing:.02em;opacity:.92;margin-top:6px}
+.poster .pimg{position:absolute;inset:0;z-index:0;background:center/cover no-repeat;opacity:0;transition:opacity .5s}
+.poster.has-poster .pimg{opacity:1}
+.poster.has-poster::before{display:none}
+.poster.has-poster::after{background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.85));z-index:1}
+.poster.has-poster .pt,.poster.has-poster .pg{display:none}
+.poster.has-poster .pm{z-index:2}
+.poster .pg{position:absolute;z-index:1;top:8%;left:10%;font-size:11px;font-weight:800;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:99px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:radial-gradient(120% 90% at 80% 0%,var(--green2),var(--green));color:#eef4f1;padding:22px 0 30px}
+.head{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between}
+.top h1{font:400 clamp(52px,10vw,92px)/.9 Anton,Impact,sans-serif;margin:0;text-transform:uppercase;letter-spacing:.01em}
+.top h1 span{color:var(--thread)}
+.top p{margin:8px 0 0;max-width:52ch;color:#c5d6d0}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:99px;padding:10px 16px;font-weight:800;min-height:44px}
+.mode.on{background:#fff;color:var(--green);border-color:#fff}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:clamp(10px,3vw,34px);align-items:center;margin-top:26px;max-width:760px}
+.board .poster{--fs:clamp(18px,3.2vw,30px)}
+.slot small{display:block;font-weight:800;font-size:13px;color:#c5d6d0;margin-bottom:8px}
+.thread{position:relative;height:120px;display:grid;place-items:center;text-align:center}
+.thread svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.thread b{position:relative;background:var(--green);border:2px solid var(--thread);border-radius:14px;padding:8px 14px;font:400 clamp(20px,3vw,28px)/1 Anton,sans-serif;color:#fff}
+.thread b em{display:block;font:800 12px Manrope,sans-serif;font-style:normal;color:#c5d6d0;margin-top:4px}
+@media(max-width:600px){.board{grid-template-columns:1fr 1fr}.thread{grid-column:1/-1;grid-row:2;height:70px}}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div class="head">
+   <div><h1>Catena<span>.</span></h1><p>Collega due film saltando tra registi, attori, compositori e direttori della fotografia. Meno passi fai, più sei cinefilo.</p></div>
+   <div class="modes" id="modes"></div>
+  </div>
+  <div class="board" id="board"><p style="grid-column:1/-1;color:#c5d6d0" id="load">Carico l'archivio dei film…</p></div>
+ </div>
+</header>
+
+<style>
+main{padding:22px 0 60px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-bottom:14px;font-weight:600;color:var(--mut)}
+.stats strong{font:400 26px/1 Anton,sans-serif;color:var(--ink);margin-left:6px}
+.strip{display:flex;gap:0;overflow-x:auto;padding:10px 4px 14px;scroll-snap-type:x mandatory;align-items:center}
+.strip .poster{width:92px;flex:none;--fs:14px;padding:9px;scroll-snap-align:start}
+.strip .poster .pm{display:none}
+.link{flex:none;display:flex;flex-direction:column;align-items:center;width:110px;text-align:center;font-size:12px;font-weight:800;color:var(--thread)}
+.link::before{content:"";display:block;width:100%;height:2px;background:var(--thread);margin-bottom:6px}
+.stage{display:grid;grid-template-columns:170px minmax(0,1fr);gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.stage .poster{--fs:22px}
+.stage h2{font:400 clamp(30px,4.6vw,46px)/1.02 Anton,sans-serif;text-transform:uppercase;margin:0}
+.stage .orig{color:var(--mut);margin:4px 0 14px}
+.grp{margin-top:12px}
+.grp h3{font-size:13px;margin:0 0 6px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;font-weight:600;min-height:40px;display:inline-flex;gap:6px;align-items:center}
+.chip i{font-style:normal;font-size:12px;color:var(--mut)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip.on i{color:var(--bg)}
+.chip.hint{box-shadow:0 0 0 3px var(--gold);border-color:var(--gold)}
+.chip:disabled{opacity:.4;cursor:default}
+.drawer{margin-top:16px;border-top:2px solid var(--thread);padding-top:14px}
+.drawer .dh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.drawer input{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px;width:min(260px,100%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+.pick{border:0;background:none;padding:0;text-align:left}
+.pick .poster{--fs:15px;padding:11px;transition:transform .15s}
+.pick:hover .poster{transform:translateY(-3px)}
+.pick.target .poster{box-shadow:0 0 0 4px var(--gold),0 14px 30px -10px rgba(255,209,102,.7)}
+.pick.seen{opacity:.45}
+.more{margin-top:12px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btn{border:0;background:var(--thread);color:#fff;border-radius:12px;padding:12px 18px;font-weight:800;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4}
+.end{margin-top:18px;background:var(--green);color:#eef4f1;border-radius:18px;padding:24px}
+.end h3{font:400 clamp(34px,6vw,54px)/1 Anton,sans-serif;text-transform:uppercase;margin:0 0 8px}
+.share{white-space:pre-wrap;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.3);border-radius:12px;padding:14px;margin:14px 0;font-size:15px}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin-top:10px}
+.path span{background:rgba(255,255,255,.1);padding:4px 10px;border-radius:8px;font-weight:600}
+.path em{font-style:normal;color:var(--thread);font-weight:800}
+.end .btn.ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+.foot{font-size:13px;color:var(--mut);margin-top:26px}
+@media(max-width:600px){.stage{grid-template-columns:1fr;padding:16px}.stage>.poster{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pick .poster{--fs:13px;padding:8px}.pick .pg{display:none}}
+</style>
+<main class="wrap">
+ <div id="game"></div>
+ <p class="foot">Archivio di 10.000 film tratto dai dati IMDb di dicembre 2026: per ogni film registi, attori principali, compositori e direttori della fotografia. Information courtesy of IMDb (imdb.com), uso non commerciale. Poster da <a href="https://www.themoviedb.org" style="color:inherit">TMDB</a>: this product uses the TMDB API but is not endorsed or certified by TMDB. <a href="../" style="color:inherit">Tutti i giochi</a></p>
+</main>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/poster.js"></script>
+<script>
+{
+const G={Animation:["Animazione","#ffb703","#e85d04"],Documentary:["Documentario","#8d99ae","#22253a"],Horror:["Horror","#5a0b0b","#120203"],Western:["Western","#e76f51","#6b2e14"],"Sci-Fi":["Fantascienza","#00b4d8","#03045e"],War:["Guerra","#8a8f6a","#283618"],Musical:["Musical","#ff4d9d","#5a189a"],Music:["Musica","#c77dff","#3c096c"],"Film-Noir":["Noir","#9aa0a6","#0b0b0b"],Fantasy:["Fantasy","#57cc99","#22577a"],Crime:["Crime","#e9b10a","#161616"],Thriller:["Thriller","#ff6b35","#1a1423"],Mystery:["Mistero","#5e60ce","#14113b"],Comedy:["Commedia","#ffd93d","#f25c54"],Romance:["Sentimentale","#ff8fab","#a4133c"],Adventure:["Avventura","#52b788","#1b4332"],Action:["Azione","#ef233c","#2b2d42"],Biography:["Biografico","#e9c46a","#264653"],History:["Storico","#c98a4b","#3d2b1f"],Drama:["Drammatico","#4ea8de","#14213d"]};
+const ROLE={R:"Regia",A:"Cast",M:"Musiche",F:"Fotografia"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+function poster(f,extra=""){const g=G[f.g]||G.Drama;const h=hash(f.t);const len=f.t.length;const scale=len>40?.62:len>26?.75:len>14?.88:1;
+ return`<div class="poster" data-imdb="${f.im}" style="--c1:${g[1]};--c2:${g[2]};--px:${h%60-10}%;--py:${(h>>8)%50-15}%;--k:${scale}${extra}"><i class="pimg"></i><span class="pg">${g[0]}</span><span class="pt">${esc(f.t)}</span><span class="pm">${f.y}</span></div>`}
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const store={get(k,d){try{const v=localStorage.getItem("catena:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("catena:"+k,JSON.stringify(v))}catch(e){}}};
+const now=new Date();const dayNum=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(2026,11,8))/864e5)+1;
+let P,F,PF,S;
+const $=id=>document.getElementById(id);
+
+async function load(){
+ const res=await fetch("dati.json");const reader=res.body.getReader();const parts=[];let got=0;
+ for(;;){const {done,value}=await reader.read();if(done)break;parts.push(value);got+=value.length;$("load").textContent=`Carico l'archivio dei film… ${(got/1048576).toFixed(1)} MB`}
+ const raw=JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+ P=raw.p;PF=P.map(()=>[]);
+ F=raw.f.map((r,id)=>{const m=new Map();r[4].forEach((p,k)=>{m.set(p,(m.get(p)||"")+r[5][k])});const ppl=[...m].map(([i,rs])=>({i,rs}));ppl.forEach(p=>PF[p.i].push(id));return{id,t:r[0],o:r[1],y:r[2],g:r[3],ppl,im:r[6]}});
+ start(true);
+}
+function bfs(src){const n=F.length,dist=new Int16Array(n).fill(-1),pf=new Int32Array(n).fill(-1),pv=new Int32Array(n).fill(-1),seenP=new Uint8Array(P.length);dist[src]=0;const q=[src];
+ for(let h=0;h<q.length;h++){const c=q[h];for(const p of F[c].ppl){if(seenP[p.i])continue;seenP[p.i]=1;for(const g of PF[p.i])if(dist[g]<0){dist[g]=dist[c]+1;pf[g]=c;pv[g]=p.i;q.push(g)}}}
+ return{dist,pf,pv}}
+function puzzle(r){for(let k=0;k<60;k++){const s=Math.floor(r()*700);const b=bfs(s);for(const want of [3,4]){const c=[];for(let i=0;i<1500;i++)if(b.dist[i]===want)c.push(i);if(c.length){const t=c[Math.floor(r()*c.length)];return{s,t,opt:want}}}}const b=bfs(0);return{s:0,t:1,opt:b.dist[1]}}
+function start(daily){const r=daily?rng(dayNum*7919+13):rng(Date.now()%2147483647);const p=puzzle(r);S={...p,daily,path:[{f:p.s,via:-1}],moves:0,hints:0,open:-1,hint:-1,filter:"",showAll:false,done:false,gave:false,toTarget:bfs(p.t).dist};drawTop();draw()}
+const cur=()=>S.path[S.path.length-1].f;
+
+function drawTop(){
+ $("modes").innerHTML=`<button class="mode ${S.daily?"on":""}" data-a="daily">Sfida del giorno #${dayNum}</button><button class="mode ${S.daily?"":"on"}" data-a="free">Partita libera</button>`;
+ $("board").innerHTML=`<div class="slot"><small>Partenza</small>${poster(F[S.s])}</div>
+ <div class="thread"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C 30 10, 70 90, 100 50" fill="none" stroke="#ff5a43" stroke-width="2.5" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/></svg><b>${S.opt} passi<em>è il minimo possibile</em></b></div>
+ <div class="slot"><small>Arrivo</small>${poster(F[S.t])}</div>`;hydrate()}
+function hydrate(){document.querySelectorAll(".poster[data-imdb]:not([data-h])").forEach(el=>{el.dataset.h=1;const big=el.closest(".board,.stage");ciakPoster(el.dataset.imdb,big?"w500":"w342").then(ciakLoadImage).then(url=>{if(url&&el.isConnected){el.querySelector(".pimg").style.backgroundImage=`url("${url}")`;el.classList.add("has-poster")}})})}
+
+function draw(){
+ const f=F[cur()];const inPath=new Set(S.path.map(x=>x.f));
+ let h=`<div class="stats"><span>Passi<strong>${S.moves}</strong></span><span>Minimo<strong>${S.opt}</strong></span><span>Aiuti<strong>${S.hints}</strong></span></div>
+ <div class="strip">${S.path.map(x=>`${x.via>=0?`<div class="link">${esc(P[x.via])}</div>`:""}${poster(F[x.f])}`).join("")}</div>`;
+ if(!S.done){
+  h+=`<section class="stage">${poster(f)}<div><h2>${esc(f.t)}</h2><div class="orig">${f.o?esc(f.o)+" · ":""}${f.y} · ${(G[f.g]||G.Drama)[0]}</div>`;
+  for(const k of "RAMF"){const ps=f.ppl.filter(p=>p.rs.includes(k));if(!ps.length)continue;
+   h+=`<div class="grp"><h3>${ROLE[k]}</h3><div class="chips">${ps.map(p=>{const n=PF[p.i].length-1;return`<button class="chip ${S.open===p.i?"on":""} ${S.hint===p.i?"hint":""}" data-p="${p.i}" ${n?"":"disabled"}>${esc(P[p.i])}<i>${n}</i></button>`}).join("")}</div></div>`}
+  if(S.open>=0){const all=PF[S.open].filter(id=>id!==f.id);const q=S.filter.trim().toLowerCase();
+   let list=q?all.filter(id=>(F[id].t+" "+F[id].o).toLowerCase().includes(q)):all;const tot=list.length;if(!S.showAll&&!q)list=list.slice(0,18);
+   h+=`<div class="drawer"><div class="dh"><b>Altri film con ${esc(P[S.open])}</b>${all.length>18?`<input id="flt" type="search" placeholder="Cerca tra ${all.length} film" value="${esc(S.filter)}">`:""}</div><div class="grid">${list.map(id=>`<button class="pick ${id===S.t?"target":""} ${inPath.has(id)?"seen":""}" data-f="${id}">${poster(F[id])}</button>`).join("")||"<p>Nessun film trovato.</p>"}</div>${!S.showAll&&!q&&tot>18?`<button class="btn ghost more" data-a="all">Mostra tutti i ${tot}</button>`:""}</div>`}
+  h+=`<div class="acts"><button class="btn ghost" data-a="undo" ${S.path.length>1?"":"disabled"}>Indietro</button><button class="btn ghost" data-a="hint">Suggerimento</button><button class="btn ghost" data-a="give">Mi arrendo</button></div></div></section>`;
+ } else h+=ending();
+ $("game").innerHTML=h;hydrate();
+ const flt=$("flt");if(flt){flt.oninput=e=>{S.filter=e.target.value;const pos=e.target.selectionStart;draw();const n=$("flt");n.focus();n.setSelectionRange(pos,pos)}}
+}
+function shareText(){const sq="🟩".repeat(Math.min(S.moves,S.opt))+"🟨".repeat(Math.max(0,S.moves-S.opt));
+ return`🎞️ Catena ${S.daily?"#"+dayNum:"libera"}\n${F[S.s].t} → ${F[S.t].t}\n${S.gave?"Mi sono arreso 🏳️":`${S.moves} passi (minimo ${S.opt})${S.hints?` · ${S.hints} 💡`:""}\n${sq}`}\nGioca: ${location.origin+location.pathname}`}
+function bestPath(){const b=bfs(S.s);const out=[];let x=S.t;while(x!==S.s){out.unshift({f:x,via:b.pv[x]});x=b.pf[x]}return`<div class="path"><span>${esc(F[S.s].t)}</span>${out.map(o=>`<em>— ${esc(P[o.via])} →</em><span>${esc(F[o.f].t)}</span>`).join("")}</div>`}
+function ending(){const perfect=!S.gave&&S.moves===S.opt&&!S.hints;
+ const title=S.gave?"Titoli di coda":perfect?"Montaggio perfetto":"Arrivato!";
+ const msg=S.gave?"Ecco uno dei percorsi più corti:":perfect?"Percorso minimo senza aiuti. Roba da cineteca.":`Ce l'hai fatta in ${S.moves} passi. Il minimo era ${S.opt}, per esempio così:`;
+ return`<section class="end"><h3>${title}</h3><p style="margin:0">${msg}</p>${perfect?"":bestPath()}<div class="share">${esc(shareText())}</div><div class="acts"><button class="btn" data-a="copy">Copia il risultato</button><button class="btn ghost" data-a="free">Nuova partita libera</button></div></section>`}
+
+function copy(btn){const txt=shareText();const ok=()=>{btn.textContent="Copiato!";setTimeout(()=>btn.textContent="Copia il risultato",1600)};
+ const fb=()=>{const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){}ta.remove()};
+ try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}}
+
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled||!S)return;
+ if(b.dataset.p!==undefined){const i=+b.dataset.p;S.open=S.open===i?-1:i;S.filter="";S.showAll=false;draw();return}
+ if(b.dataset.f!==undefined){const id=+b.dataset.f;S.path.push({f:id,via:S.open});S.moves++;S.open=-1;S.hint=-1;S.filter="";S.showAll=false;
+  if(id===S.t){S.done=true;if(S.daily)store.set("g"+dayNum,{moves:S.moves,hints:S.hints})}draw();$("game").scrollIntoView({behavior:"smooth",block:"start"});return}
+ const a=b.dataset.a;
+ if(a==="daily")start(true);else if(a==="free")start(false);
+ else if(a==="all"){S.showAll=true;draw()}
+ else if(a==="undo"&&S.path.length>1){S.path.pop();S.open=-1;S.hint=-1;draw()}
+ else if(a==="hint"){const c=cur(),want=S.toTarget[c]-1;const p=F[c].ppl.find(p=>PF[p.i].some(id=>id!==c&&S.toTarget[id]===want));if(p){S.hint=p.i;S.open=p.i;S.filter="";S.showAll=true;S.hints++;draw()}}
+ else if(a==="give"){S.done=true;S.gave=true;draw()}
+ else if(a==="copy")copy(b);
+});
+load().catch(()=>{$("load").textContent="Non riesco a caricare l'archivio. Ricarica la pagina."});
+}
+</script>
+</body>
+</html>
